@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2048</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;700&display=swap" rel="stylesheet" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script type="module" crossorigin src="/2048-tma/assets/index-4BBIUWDC.js"></script>
+  <link rel="stylesheet" crossorigin href="/2048-tma/assets/index-EyWS9WGh.css">
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <div class="header-left">
+        <button id="lang-btn" class="lang-btn" aria-label="Switch language">🇺🇸</button>
+        <h1 class="title">2048</h1>
+      </div>
+      <div class="scores">
+        <div class="score-box">
+          <span class="score-label" data-i18n="score">SCORE</span>
+          <span class="score-value" id="score">0</span>
+        </div>
+        <div class="score-box">
+          <span class="score-label" data-i18n="best">BEST</span>
+          <span class="score-value" id="best-score">0</span>
+        </div>
+      </div>
+    </header>
+    <div class="controls">
+      <button id="settings-btn" class="btn btn-icon" aria-label="Settings">⚙</button>
+      <button id="new-game" class="btn" data-i18n="newGame">New Game</button>
+    </div>
+    <div class="board-container">
+      <div class="grid-bg" id="grid-bg"></div>
+      <div class="tile-container" id="tile-container"></div>
+    </div>
+    <div class="overlay hidden" id="game-over-overlay">
+      <div class="overlay-content">
+        <h2 data-i18n="gameOver">Game Over!</h2>
+        <button class="btn" id="retry-btn" data-i18n="newGame">New Game</button>
+      </div>
+    </div>
+    <div class="overlay hidden" id="win-overlay">
+      <div class="overlay-content">
+        <h2 data-i18n="youWin">You Win!</h2>
+        <button class="btn" id="keep-playing-btn" data-i18n="keepPlaying">Keep Playing</button>
+        <button class="btn" id="win-new-game-btn" data-i18n="newGame">New Game</button>
+      </div>
+    </div>
+    <div class="settings-panel hidden" id="settings-panel">
+      <div class="settings-content">
+        <div class="settings-header">
+          <h2 data-i18n="settings">Settings</h2>
+          <button id="settings-close" class="btn-close">✕</button>
+        </div>
+        <div class="settings-row">
+          <label for="sound-select" data-i18n="sound">Sound</label>
+          <select id="sound-select" class="settings-select">
+            <option value="off" data-i18n="soundOff">Off</option>
+            <option value="classic" data-i18n="soundClassic">Classic</option>
+            <option value="soft" data-i18n="soundSoft">Soft</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
