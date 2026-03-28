@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "skills": {
+    "cc-codex-spec-bootstrap": {
+      "source": "mindfold-ai/Trellis",
+      "sourceType": "github",
+      "computedHash": "84e8882d405ab2c0ace9cb7e6c91e0208b88ad0e2358200cac78139d79eff3b8"
+    }
+  }
+}

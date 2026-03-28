@@ -1,0 +1,93 @@
+:root {
+  --board-size: min(92vw, 400px);
+  --cell-gap: 8px;
+  --cell-size: calc((var(--board-size) - 5 * var(--cell-gap)) / 4);
+  --radius: 6px;
+  --bg: var(--tg-theme-bg-color, #faf8ef);
+  --text: var(--tg-theme-text-color, #776e65);
+  --hint: var(--tg-theme-hint-color, #bbada0);
+  --btn-bg: var(--tg-theme-button-color, #8f7a66);
+  --btn-text: var(--tg-theme-button-text-color, #f9f6f2);
+  --board-bg: #bbada0;
+  --cell-bg: rgba(238, 228, 218, 0.35);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans Khmer', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg); color: var(--text);
+  display: flex; justify-content: center;
+  user-select: none; -webkit-user-select: none;
+  touch-action: none; overflow: hidden; height: 100vh;
+}
+#app {
+  width: var(--board-size); display: flex; flex-direction: column;
+  align-items: center; padding-top: 12px; gap: 12px;
+}
+.header { display: flex; width: 100%; justify-content: space-between; align-items: center; }
+.title { font-size: 2.5rem; font-weight: 700; color: var(--text); }
+.scores { display: flex; gap: 8px; }
+.score-box {
+  background: var(--board-bg); border-radius: var(--radius);
+  padding: 6px 16px; text-align: center; min-width: 70px;
+}
+.score-label {
+  display: block; font-size: 0.65rem; color: #eee4da;
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+.score-value { display: block; font-size: 1.2rem; font-weight: 700; color: #fff; }
+.controls { width: 100%; display: flex; justify-content: flex-end; }
+.btn {
+  background: var(--btn-bg); color: var(--btn-text); border: none;
+  border-radius: var(--radius); padding: 8px 20px;
+  font-size: 0.9rem; font-weight: 700; cursor: pointer; font-family: inherit;
+}
+.btn:active { opacity: 0.85; }
+.board-container { position: relative; width: var(--board-size); height: var(--board-size); }
+.grid-bg {
+  position: absolute; inset: 0; background: var(--board-bg); border-radius: var(--radius);
+  display: grid; grid-template-columns: repeat(4, var(--cell-size));
+  grid-template-rows: repeat(4, var(--cell-size)); gap: var(--cell-gap); padding: var(--cell-gap);
+}
+.grid-cell { background: var(--cell-bg); border-radius: var(--radius); }
+.tile-container { position: absolute; inset: 0; padding: var(--cell-gap); }
+.tile {
+  position: absolute; width: var(--cell-size); height: var(--cell-size);
+  border-radius: var(--radius); display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; font-weight: 700; transition: left 150ms ease-in-out, top 150ms ease-in-out;
+}
+.tile-new { animation: tile-appear 200ms ease-in-out; }
+.tile-merged { animation: tile-pop 200ms ease-in-out; }
+@keyframes tile-appear {
+  0% { opacity: 0; transform: scale(0); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.tile-new { transform-origin: center center; }
+@keyframes tile-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+/* Tile colors */
+.tile-2    { background: #eee4da; color: #776e65; }
+.tile-4    { background: #ede0c8; color: #776e65; }
+.tile-8    { background: #f2b179; color: #f9f6f2; }
+.tile-16   { background: #f59563; color: #f9f6f2; }
+.tile-32   { background: #f67c5f; color: #f9f6f2; }
+.tile-64   { background: #f65e3b; color: #f9f6f2; }
+.tile-128  { background: #edcf72; color: #f9f6f2; font-size: 1.5rem; }
+.tile-256  { background: #edcc61; color: #f9f6f2; font-size: 1.5rem; }
+.tile-512  { background: #edc850; color: #f9f6f2; font-size: 1.5rem; }
+.tile-1024 { background: #edc53f; color: #f9f6f2; font-size: 1.3rem; }
+.tile-2048 { background: #edc22e; color: #f9f6f2; font-size: 1.3rem; }
+.tile-super { background: #3c3a32; color: #f9f6f2; font-size: 1.1rem; }
+.overlay {
+  position: absolute; inset: 0; background: rgba(238, 228, 218, 0.73);
+  border-radius: var(--radius); display: flex;
+  align-items: center; justify-content: center; z-index: 10;
+}
+.overlay.hidden { display: none; }
+.overlay-content {
+  text-align: center; display: flex; flex-direction: column;
+  gap: 16px; align-items: center;
+}
+.overlay-content h2 { font-size: 2rem; color: var(--text); }
